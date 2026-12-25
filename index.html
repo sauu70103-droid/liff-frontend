@@ -22,7 +22,7 @@
 <body>
   <div class="container">
     <div class="logo-container">
-      <img id="mainLogo" src="./logo.png" alt="錦葳健康美學中心" style="cursor: pointer; user-select: none; -webkit-user-select: none;">
+      <img id="mainLogo" src="./logo.png" alt="錦葳健康美學中心" style="user-select: none; -webkit-user-select: none;">
     </div>
     
     <div id="loadingMsg" class="card" style="text-align:center;">
@@ -43,9 +43,9 @@
       
       <div id="adminHub" class="admin-hub hidden" style="display: none;">
         <h3>👑 總署樞紐通道</h3>
-        <p style="font-size:13px; color:#bbb; text-align:center; margin-bottom:15px;">歡迎登入，管理員專屬通道已解鎖。</p>
-        <button class="hub-btn" onclick="window.location.href='https://liff.line.me/2011305352-4pz0hBKV'">🟡 進入中台調理系統</button>
-        <button class="hub-btn" onclick="window.location.href='https://liff.line.me/2011305352-C27AFX04'">🟠 進入後台店務系統</button>
+        <p style="font-size:13px; color:#bbb; text-align:center; margin-bottom:15px;">歡迎登入，工作人員專屬通道已由雲端授權解鎖。</p>
+        <button id="btnHubMiddle" class="hub-btn hidden" onclick="window.location.href='https://liff.line.me/2011305352-4pz0hBKV'">🟡 進入中台調理系統</button>
+        <button id="btnHubStore" class="hub-btn hidden" onclick="window.location.href='https://liff.line.me/2011305352-C27AFX04'">🟠 進入後台店務系統</button>
       </div>
 
       <div class="tabs">
@@ -82,7 +82,7 @@
         <div class="card hidden" id="profileEditCard">
           <h3>修改個人資料</h3>
           <label>姓名 (修改後將永久優先顯示)</label><input type="text" id="editName" placeholder="請輸入您的真實姓名">
-          <label>手機號碼</label><input type="tel" id="editPhone" maxlength="10">
+          <label>手機號碼 (如需變更請洽櫃檯)</label><input type="tel" id="editPhone" maxlength="10" readonly style="opacity:0.7;">
           <label>生日</label><input type="date" id="editBirthday">
           <label>性別</label>
           <select id="editGender"><option value="">請選擇</option><option value="男">男</option><option value="女">女</option><option value="其他">其他</option></select>
@@ -97,14 +97,15 @@
           <label>方案</label>
           <select id="serviceType">
             <option value="無痛滑罐放鬆 (快速舒緩) - [約 30 分鐘]">無痛滑罐放鬆 (快速舒緩) - [約 30 分鐘]</option>
-            <!-- 【V4.10 優化】：移除時間標示 -->
             <option value="單部位傳統整復 (依部位收費及調理)">單部位傳統整復 (依部位收費及調理)</option>
             <option value="重點平衡調理 (半身放鬆+全身傳統整復) - [約 60 分鐘]">重點平衡調理 (半身放鬆+全身傳統整復) - [約 60 分鐘]</option>
             <option value="全身深度重整 (全身放鬆+全身傳統整復) - [約 120 分鐘]">全身深度重整 (全身放鬆+全身傳統整復) - [約 120 分鐘]</option>
           </select>
           <label>指定師傅 (必填)</label>
           <select id="therapistType">
-            <option value="由中心安排 (不指定)" selected>由中心安排 (不指定)</option><option value="千芳（女）">千芳（女）</option><option value="奎元（男）">奎元（男）</option>
+            <option value="由中心安排 (不指定)" selected>由中心安排 (不指定)</option>
+            <option value="千芳（女）">千芳（女）</option>
+            <option value="奎元（男）">奎元（男）</option>
           </select>
           <label>期望時間 1 (必填)</label><div class="datetime-group"><input type="date" id="date1"><select id="time1"></select></div>
           <label>期望時間 2 (選填)</label><div class="datetime-group"><input type="date" id="date2"><select id="time2"></select></div>
@@ -123,7 +124,7 @@
           <p style="text-align: center; font-size: 13px; color: var(--text-muted); margin-top: 0;">1 點 = 1 元新台幣</p>
           <hr style="border: 0; border-top: 1px dashed var(--border-color); margin: 15px 0;">
           <div class="info-row"><div class="info-label" style="width: 100px;">A類 (儲值本金)</div><div class="info-value" id="walletA" style="text-align: right; font-weight: bold;">0</div></div>
-          <div class="info-row"><div class="info-label" style="width: 100px;">B類 (待解鎖)</div><div class="info-value" id="walletB" style="text-align: right; font-weight: bold; color: var(--text-muted);">0</div></div>
+          <div class="info-row"><div class="info-label" style="width: 100px;">B類 (贈點)</div><div class="info-value" id="walletB" style="text-align: right; font-weight: bold; color: var(--text-muted);">0</div></div>
           <div class="info-row"><div class="info-label" style="width: 100px;">C類 (活動贈點)</div><div class="info-value" id="walletC" style="text-align: right; font-weight: bold;">0</div></div>
           <div id="walletCExpiry" class="disclaimer-text hidden" style="text-align: right; margin-top: 5px;"></div>
         </div>
@@ -158,6 +159,7 @@
     </div>
   </div>
 
-  <script src="app.js"></script>
+  <script src="./js/app.js?v=v200"></script>
+  <script src="./js/wallet.js?v=v200"></script>
 </body>
 </html>
